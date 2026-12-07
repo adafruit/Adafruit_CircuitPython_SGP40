@@ -72,7 +72,7 @@ Usage Example
     while True:
         print("Measurement: ", sgp.raw)
         print("")
-        sleep(1)
+        time.sleep(1)
 
 For humidity compensated raw gas and voc index readings, we'll need a secondary sensor such as the bme280
 
