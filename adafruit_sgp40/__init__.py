@@ -177,6 +177,7 @@ class SGP40:
             130     | 0xFFFF   (CRC 0xAC)
 
         """
+        temperature = min(max(temperature, -45), 130)
         temp_ticks = int(((temperature + 45) * 65535) / 175) & 0xFFFF
         least_sig_temp_ticks = temp_ticks & 0xFF
         most_sig_temp_ticks = (temp_ticks >> 8) & 0xFF
@@ -196,6 +197,7 @@ class SGP40:
             100      | 0xFFFF   (CRC 0xAC)
 
         """
+        humidity = min(max(humidity, 0), 100)
         humidity_ticks = int((humidity * 65535) / 100 + 0.5) & 0xFFFF
         least_sig_rhumidity_ticks = humidity_ticks & 0xFF
         most_sig_rhumidity_ticks = (humidity_ticks >> 8) & 0xFF
